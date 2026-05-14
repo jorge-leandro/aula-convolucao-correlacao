@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^cat << 'EOF' > find_cell_info\\.py\nimport json\n\npath = '/Users/jorgeleandro/projects/conv/notebooks/02_car_engine_passo_a_passo_executed\\.ipynb'\nsearch_terms = \\[\"correlação normalizada\", \"normalized_xcorr\"\\]\n\nwith open\\(path, 'r', encoding='utf-8'\\) as f:\n    nb = json\\.load\\(f\\)\n\nfor cell in nb\\.get\\('cells', \\[\\]\\):\n    source = \"\"\\.join\\(cell\\.get\\('source', \\[\\]\\)\\)\n    if any\\(term in source for term in search_terms\\):\n        cell_id = cell\\.get\\('id', 'N/A'\\)\n        outputs = cell\\.get\\('outputs', \\[\\]\\)\n        has_outputs = len\\(outputs\\) > 0\n        output_types = \\[\\]\n        if has_outputs:\n            for out in outputs:\n                if 'data' in out:\n                    output_types\\.extend\\(out\\['data'\\]\\.keys\\(\\)\\)\n                elif 'output_type' in out:\n                    output_types\\.append\\(out\\['output_type'\\]\\)\n        \n        print\\(f\"Cell ID: \\{cell_id\\}\"\\)\n        print\\(f\"Has Outputs: \\{has_outputs\\}\"\\)\n        if has_outputs:\n            print\\(f\"Output Types: \\{list\\(set\\(output_types\\)\\)\\}\"\\)\n        print\\(\"-\" \\* 20\\)\nEOF\npython3 find_cell_info\\.py$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
