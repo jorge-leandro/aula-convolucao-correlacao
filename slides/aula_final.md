@@ -94,6 +94,12 @@ y(t) = ∫ x(τ) · h(t − τ) dτ
 
 ---
 
+## Convolução: duas formas de calcular
+
+![h:480](conv_animation.gif)
+
+---
+
 <!-- _class: break -->
 
 # Exemplo 1
@@ -254,7 +260,7 @@ Redes convolucionais (CNNs) **aprendem os kernels** durante o treinamento.
 
 A única diferença é o **espelhamento** do segundo sinal antes de deslizar.
 
-![w:1050](figs/conv_vs_corr.png)
+![h:360](figs/conv_vs_corr.png)
 
 | | Espelha h? | Para que serve |
 |-|-----------|----------------|
